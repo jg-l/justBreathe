@@ -4,9 +4,8 @@
     <img alt="Logo" src="press/logo.png" height="250"> 
 </h1>
 <div align="center">
-<div>
-<a href='https://play.google.com/store/apps/details?id=ca.lising.justbreathe&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' height="80" src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'/></a>
-</div>
+<em>No longer on Google Play: the project is done, so the listing has been removed.</em>
+<br>
 <br>
 <a href="https://justbreathe.lising.ca">Official Website</a>
 <br>
@@ -41,7 +40,7 @@ It's just you, the mind, and the breath.
 # Roadmap to Production
 
 - [x] French Localization
-- [x] Release the app on the Play Store! (PROD)
+- [x] Release the app on the Play Store! (PROD; since removed, as the project is done)
 - [ ] Release the app on the App Store! (PROD)
 
 # Future
