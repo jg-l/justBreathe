@@ -1,7 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/all.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_breathe/constants/theme.dart';
 import 'package:just_breathe/constants/ui.dart';
 import 'package:just_breathe/providers/settings_provider.dart';
@@ -26,52 +29,78 @@ void main() {
   });
 }
 
+/// The width the app takes on a screen that is [screenWidth] wide: all of it
+/// up to 1200, a 1200 wide column in the middle beyond that, and a column
+/// that grows again with the screen from 2460 up.
+double shownWidth(double screenWidth) {
+  if (screenWidth >= 2460) return 1200 + (screenWidth - 2460);
+  if (screenWidth > 1200) return 1200;
+  return screenWidth;
+}
+
+/// The width the UI is laid out at before being scaled to its [shownWidth],
+/// or null when it is laid out at that width directly.
+///
+/// Phones narrower than 450 are scaled down from a 450 wide design, the two
+/// tablet ranges are scaled up from their lower bound, and screens from 2460
+/// up are scaled up from the 1200 wide column.
+double? scaledDesignWidth(double screenWidth) {
+  if (screenWidth < 450) return 450;
+  if (screenWidth >= 800 && screenWidth < 1000) return 800;
+  if (screenWidth >= 1000 && screenWidth < 1200) return 1000;
+  if (screenWidth >= 2460) return 1200;
+  return null;
+}
+
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer(
-      builder: (BuildContext context,
-          T Function<T>(ProviderBase<Object, T>) watch, Widget child) {
-        final _appState = watch(appStateProvider.state);
+      builder: (BuildContext context, WidgetRef ref, Widget? child) {
+        final _appState = ref.watch(appStateProvider);
         return MaterialApp(
           localizationsDelegates: [
             S.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: S.delegate.supportedLocales,
           builder: (context, widget) {
-            return ResponsiveWrapper.builder(
-              widget,
-              maxWidth: 1200,
-              minWidth: 450,
-              defaultScale: true,
-              breakpoints: [
-                ResponsiveBreakpoint(breakpoint: 450, name: MOBILE),
-                ResponsiveBreakpoint(
-                    breakpoint: 800, name: TABLET, autoScale: true),
-                ResponsiveBreakpoint(
-                    breakpoint: 1000, name: TABLET, autoScale: true),
-                ResponsiveBreakpoint(breakpoint: 1200, name: DESKTOP),
-                ResponsiveBreakpoint(
-                    breakpoint: 2460, name: "4K", autoScale: true),
+            final screen = MediaQuery.of(context);
+            final width = shownWidth(screen.size.width);
+            return Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                // Fills the sides of the screen when it is wider than the app
+                Container(color: isDark(context) ? bgDark : fgDark),
+                SizedBox(
+                  width: width,
+                  height: screen.size.height,
+                  child: MediaQuery(
+                    data: screen.copyWith(
+                      size: Size(width, screen.size.height),
+                    ),
+                    child: ResponsiveScaledBox(
+                      width: scaledDesignWidth(screen.size.width),
+                      child: widget!,
+                    ),
+                  ),
+                ),
               ],
-              background: Container(
-                color: isDark(context) ? bgDark : fgDark,
-              ),
             );
           },
           title: appTitle,
           theme: lightTheme,
           darkTheme: darkTheme,
           themeMode: _appState.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-          // ignore: missing_return
           onGenerateRoute: (settings) {
             if (settings.name == '/') {
               return PageRoutes.fade(() => MainScreen(
                     startingAnimation: true,
                   ));
             }
+            return null;
           },
         );
       },

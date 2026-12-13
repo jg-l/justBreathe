@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:just_breathe/constants/quotes.dart';
-import 'package:flutter_riverpod/all.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_breathe/model/quote.dart';
 import 'package:just_breathe/providers/settings_provider.dart';
 
@@ -24,7 +24,9 @@ void loadLicenses() {
 
 /// Determine if its currently dark or light mode
 bool isDark(BuildContext context) {
-  return context.read(appStateProvider.state).isDarkMode;
+  return ProviderScope.containerOf(context, listen: false)
+      .read(appStateProvider)
+      .isDarkMode;
 }
 
 /// A function that returns a random quote from [kDefaultQuotes]

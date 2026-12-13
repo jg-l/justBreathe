@@ -1,11 +1,12 @@
 import 'dart:async';
 
-import 'package:assets_audio_player/assets_audio_player.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_breathe/generated/l10n.dart';
 import 'package:just_breathe/model/quote.dart';
 import 'package:just_breathe/utils/extensions.dart';
+import 'package:just_breathe/utils/sound.dart';
 import 'package:just_breathe/pages_routes.dart';
 import 'package:just_breathe/screens/completion_screen.dart';
 import 'package:just_breathe/screens/main_screen.dart';
@@ -18,35 +19,32 @@ import 'package:styled_widget/styled_widget.dart';
 /// It can either display a simple breathe animation, if [zenMode] is enabled
 /// or traditional countdown timer
 /// It can play a gong sounds to mark the beginning and end of the countdown
-class TimerCountdown extends StatefulWidget {
+class TimerCountdown extends ConsumerStatefulWidget {
   /// How many seconds to countdown from
   final Duration duration;
   final bool zenMode;
   final bool playSounds;
-  TimerCountdown(this.duration, {this.zenMode, this.playSounds, Key key})
+  TimerCountdown(this.duration,
+      {this.zenMode = false, this.playSounds = false, Key? key})
       : super(key: key);
 
   @override
   _TimerCountdown createState() => _TimerCountdown();
 }
 
-class _TimerCountdown extends State<TimerCountdown> {
-  Stopwatch _stopwatch;
+class _TimerCountdown extends ConsumerState<TimerCountdown> {
+  late Stopwatch _stopwatch;
   // The thing that ticks
-  Timer _timer;
+  late Timer _timer;
   // Keeps track of how much time has elapsed
-  Duration _elapsedTime;
+  late Duration _elapsedTime;
   // This string that is displayed as the countdown timer
   String _display = 'Be at peace';
 
   // Play a sound
   void _playSound() {
     if (widget.playSounds) {
-      final assetsAudioPlayer = AssetsAudioPlayer();
-      assetsAudioPlayer.open(
-        Audio("assets/audio/gong.mp3"),
-        autoStart: true,
-      );
+      ref.read(gongProvider)();
     }
   }
 
@@ -141,7 +139,7 @@ class _TimerCountdown extends State<TimerCountdown> {
                     Container(
                       child: Text(
                         _display,
-                        style: Theme.of(context).textTheme.bodyText1,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ),
                   ],
@@ -151,10 +149,12 @@ class _TimerCountdown extends State<TimerCountdown> {
           flex: 1,
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 21.0),
-            child: FlatButton(
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(68.0)),
-              color: Theme.of(context).disabledColor,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(68.0)),
+                backgroundColor: Theme.of(context).disabledColor,
+              ),
               onPressed: () => stop(),
               child: Text(
                 S.of(context).endButton.toUpperCase(),

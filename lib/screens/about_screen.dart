@@ -1,25 +1,25 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_vector_icons/flutter_vector_icons.dart';
 import 'package:just_breathe/constants/ui.dart';
 import 'package:just_breathe/generated/l10n.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({Key key}) : super(key: key);
+  const AboutScreen({Key? key}) : super(key: key);
 
   Future<void> _launchEmailClient() async {
-    const url = 'mailto:$devEmail?subject=justBreathe';
-    if (await canLaunch(url)) {
-      await launch(url);
+    final url = Uri.parse('mailto:$devEmail?subject=justBreathe');
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url);
     } else {
       print('Could not launch $url');
     }
   }
 
   Future<void> _launchWebsite() async {
-    const url = 'https://$productSite';
-    if (await canLaunch(url)) {
-      await launch(url);
+    final url = Uri.parse('https://$productSite');
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url);
     } else {
       print('Could not launch $url');
     }
@@ -46,25 +46,25 @@ class AboutScreen extends StatelessWidget {
               children: <Widget>[
                 Text(
                   appTitle,
-                  style: Theme.of(context).textTheme.headline5,
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
                 SizedBox(height: 12.0),
                 Text(
                   S.of(context).aboutBlurb,
                   textAlign: TextAlign.center,
                 ),
-                FlatButton(
+                TextButton(
                   child: Text(S.of(context).websiteButton),
                   onPressed: () async => _launchWebsite(),
                 ),
                 SizedBox(height: 12),
                 Wrap(
                   children: <Widget>[
-                    FlatButton(
+                    TextButton(
                       child: Text(S.of(context).attributonButton),
                       onPressed: () => showLicensePage(context: context),
                     ),
-                    FlatButton(
+                    TextButton(
                       child: Text(S.of(context).contactButton),
                       onPressed: () async => _launchEmailClient(),
                     ),

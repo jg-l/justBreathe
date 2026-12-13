@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart' as cupertino;
-import 'package:flutter_icons/flutter_icons.dart';
-import 'package:flutter_riverpod/all.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:flutter_vector_icons/flutter_vector_icons.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_breathe/constants/preset_timers.dart';
 import 'package:just_breathe/constants/theme.dart';
@@ -17,7 +17,7 @@ import 'package:styled_widget/styled_widget.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class MainScreen extends StatefulWidget {
-  MainScreen({this.startingAnimation = false, Key key}) : super(key: key);
+  MainScreen({this.startingAnimation = false, Key? key}) : super(key: key);
 
   /// Determins if the starting animation should be played. It should only be played when the app is first launched from quit.
   final bool startingAnimation;
@@ -27,11 +27,11 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> with TickerProviderStateMixin {
-  AnimationController _scaffold;
-  AnimationController _logo;
-  Animation<Offset> _animation;
-  Animation<Offset> _logoAnimation;
-  ScrollController _scrollController;
+  late AnimationController _scaffold;
+  late AnimationController _logo;
+  late Animation<Offset> _animation;
+  late Animation<Offset> _logoAnimation;
+  late ScrollController _scrollController;
 
   @override
   void initState() {
@@ -86,7 +86,7 @@ class _MainScreenState extends State<MainScreen> with TickerProviderStateMixin {
             child: SvgPicture.asset(
               'assets/images/lotus.svg',
               semanticsLabel: '$appTitle logo',
-              color: accent,
+              colorFilter: ColorFilter.mode(accent, BlendMode.srcIn),
               fit: BoxFit.contain,
               width: 50,
             ),
@@ -143,10 +143,10 @@ class _MainScreenState extends State<MainScreen> with TickerProviderStateMixin {
 
 class BreatheModeCard2 extends StatefulWidget {
   const BreatheModeCard2({
-    Key key,
-    this.title,
-    this.subtitle,
-    this.image,
+    Key? key,
+    required this.title,
+    required this.subtitle,
+    required this.image,
   }) : super(key: key);
   final String title;
   final String subtitle;
@@ -160,8 +160,8 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
     with TickerProviderStateMixin {
   bool isOpen = false;
   bool isSelected = false;
-  AnimationController _controller;
-  Animation<double> _animation;
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
   initState() {
     super.initState();
@@ -202,7 +202,7 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
           boxShadow: [
             BoxShadow(
               spreadRadius: !isSelected ? 0 : 0.8,
-              color: Colors.black.withOpacity(0.15),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: !isSelected ? 0 : 12.0,
             ),
           ],
@@ -228,11 +228,11 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                 children: [
                   Text(
                     widget.title,
-                    style: Theme.of(context).textTheme.headline5.copyWith(),
+                    style: Theme.of(context).textTheme.headlineSmall!.copyWith(),
                   ),
                   Text(
                     widget.subtitle,
-                    style: Theme.of(context).textTheme.headline6,
+                    style: Theme.of(context).textTheme.titleLarge,
                   ),
                   SizedBox(
                     height: MediaQuery.of(context).size.height / 56,
@@ -241,7 +241,6 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
               ),
             ),
             AnimatedSize(
-              vsync: this,
               duration: Duration(milliseconds: 320),
               child: Container(
                 child: isOpen
@@ -254,16 +253,13 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                               end: false,
                               title: Text(
                                 S.of(context).durationSettingLabel,
-                                style: Theme.of(context).textTheme.subtitle1,
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
                               leading: Icon(Ionicons.ios_hourglass),
                               trailing: Consumer(
-                                builder: (BuildContext context,
-                                    T Function<T>(ProviderBase<Object, T>)
-                                        watch,
-                                    Widget child) {
-                                  final _appState =
-                                      watch(appStateProvider.state);
+                                builder: (BuildContext context, WidgetRef ref,
+                                    Widget? child) {
+                                  final _appState = ref.watch(appStateProvider);
                                   return DropdownButton<Duration>(
                                     underline: Container(),
                                     items: kPresetTimers.map((preset) {
@@ -276,7 +272,7 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                                           textAlign: TextAlign.right,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle1
+                                              .titleMedium!
                                               .copyWith(
                                                 fontWeight: FontWeight.w300,
                                               ),
@@ -285,9 +281,9 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                                     }).toList(),
                                     value: _appState.duration,
                                     onChanged: (value) {
-                                      context
-                                          .read(appStateProvider)
-                                          .setDuration(value);
+                                      ref
+                                          .read(appStateProvider.notifier)
+                                          .setDuration(value!);
                                     },
                                   );
                                 },
@@ -296,19 +292,18 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                             SettingsCard(
                               title: Text(
                                 S.of(context).playSoundSettingLabel,
-                                style: Theme.of(context).textTheme.subtitle1,
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
                               leading: Icon(Ionicons.ios_musical_note),
                               trailing: Consumer(
-                                builder: (BuildContext context,
-                                    ScopedReader watch, Widget child) {
-                                  final _appState =
-                                      watch(appStateProvider.state);
+                                builder: (BuildContext context, WidgetRef ref,
+                                    Widget? child) {
+                                  final _appState = ref.watch(appStateProvider);
                                   return cupertino.CupertinoSwitch(
-                                    activeColor: accent,
+                                    activeTrackColor: accent,
                                     onChanged: (value) {
-                                      context
-                                          .read(appStateProvider)
+                                      ref
+                                          .read(appStateProvider.notifier)
                                           .togglePlaySounds();
                                     },
                                     value: _appState.playSounds,
@@ -321,20 +316,19 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                               end: true,
                               title: Text(
                                 S.of(context).zenModeSettingLabel,
-                                style: Theme.of(context).textTheme.subtitle1,
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
                               leading: Icon(Ionicons.ios_heart),
                               // ignore: missing_required_param
                               trailing: Consumer(
-                                builder: (BuildContext context,
-                                    ScopedReader watch, Widget child) {
-                                  final _appState =
-                                      watch(appStateProvider.state);
+                                builder: (BuildContext context, WidgetRef ref,
+                                    Widget? child) {
+                                  final _appState = ref.watch(appStateProvider);
                                   return cupertino.CupertinoSwitch(
-                                    activeColor: accent,
+                                    activeTrackColor: accent,
                                     onChanged: (_) {
-                                      context
-                                          .read(appStateProvider)
+                                      ref
+                                          .read(appStateProvider.notifier)
                                           .toggleZenMode();
                                     },
                                     value: _appState.isZenMode,
@@ -345,11 +339,14 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                             SizedBox(
                               height: MediaQuery.of(context).size.height / 72,
                             ),
-                            FlatButton(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(68.0),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(68.0),
+                                ),
+                                backgroundColor:
+                                    Theme.of(context).colorScheme.secondary,
                               ),
-                              color: Theme.of(context).accentColor,
                               onPressed: () {
                                 Navigator.of(context).push(PageRoutes.fade(
                                     () => MeditationScreen(),
@@ -378,7 +375,7 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
 }
 
 class BreatheModeCard extends StatefulWidget {
-  const BreatheModeCard({Key key, this.subtitle}) : super(key: key);
+  const BreatheModeCard({Key? key, required this.subtitle}) : super(key: key);
 
   final String subtitle;
 
@@ -407,7 +404,7 @@ class _BreatheModeCardState extends State<BreatheModeCard> {
             image: NetworkImage(
                 'https://images.unsplash.com/photo-1564500617448-e541b1df7cee?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1650&q=80'),
             colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.5), BlendMode.hardLight),
+                Colors.black.withValues(alpha: 0.5), BlendMode.hardLight),
             fit: BoxFit.cover,
           ),
         ),
@@ -420,7 +417,7 @@ class _BreatheModeCardState extends State<BreatheModeCard> {
                 'Free',
                 style: Theme.of(context)
                     .textTheme
-                    .headline6
+                    .titleLarge!
                     .copyWith(color: Colors.white),
                 textAlign: TextAlign.right,
               ),
@@ -429,7 +426,7 @@ class _BreatheModeCardState extends State<BreatheModeCard> {
               widget.subtitle,
               style: Theme.of(context)
                   .textTheme
-                  .subtitle2
+                  .titleSmall!
                   .copyWith(color: Colors.white70),
               textAlign: TextAlign.left,
             ),

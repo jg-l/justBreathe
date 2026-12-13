@@ -1,9 +1,9 @@
 // Lifted from
 // blog.gskinner.com/archives/2020/03/flutter-simplify-your-pageroutes.html
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-typedef Widget PageBuilder();
+typedef PageBuilder = Widget Function();
 
 class PageRoutes {
   static const double kDefaultDuration = .35;

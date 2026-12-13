@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:just_breathe/model/quote.dart';
 import 'package:just_breathe/generated/l10n.dart';
 

@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:just_breathe/utils/utils.dart';
-import 'package:tinycolor/tinycolor.dart';
+import 'package:tinycolor2/tinycolor2.dart';
 
 class CupertinoBreathe extends StatefulWidget {
   @override
@@ -11,7 +11,7 @@ class CupertinoBreathe extends StatefulWidget {
 
 class _CupertinoBreatheState extends State<CupertinoBreathe>
     with SingleTickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {
@@ -39,7 +39,7 @@ class _CupertinoBreatheState extends State<CupertinoBreathe>
                 parent: _controller,
                 curve: Curves.easeOutQuart,
                 reverseCurve: Curves.easeOutQuart),
-            color: Theme.of(context).accentColor,
+            color: Theme.of(context).colorScheme.secondary,
             isDarkMode: isDark(context),
           ),
           size: Size.infinite,
@@ -52,14 +52,14 @@ class _CupertinoBreatheState extends State<CupertinoBreathe>
 class _BreathePainter extends CustomPainter {
   _BreathePainter(
     this.animation, {
-    this.isDarkMode,
+    required this.isDarkMode,
     this.count = 6,
-    this.color,
+    required this.color,
   })  : circlePaint = Paint()
           ..color = isDarkMode
               ? color
-              : TinyColor(color).lighten(15).saturate(28).color
-          ..blendMode = isDarkMode ? BlendMode.screen : BlendMode.modulate,
+              : TinyColor.fromColor(color).lighten(15).saturate(28).color
+          ..blendMode = isDarkMode ? BlendMode.screen : BlendMode.multiply,
         super(repaint: animation);
 
   final Animation<double> animation;

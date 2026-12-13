@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:just_breathe/constants/theme.dart';
 import 'package:just_breathe/model/quote.dart';
@@ -9,7 +9,7 @@ import 'package:just_breathe/widgets/dark_mode_switcher.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 class CompletionScreen extends StatelessWidget {
-  const CompletionScreen({Key key, this.quote}) : super(key: key);
+  const CompletionScreen({Key? key, required this.quote}) : super(key: key);
   final Quote quote;
 
   @override
@@ -34,7 +34,7 @@ class CompletionScreen extends StatelessWidget {
                   '“${quote.body}”',
                   style: Theme.of(context)
                       .textTheme
-                      .headline6
+                      .titleLarge!
                       .copyWith(fontStyle: FontStyle.italic),
                   textAlign: TextAlign.center,
                 ),
@@ -42,15 +42,17 @@ class CompletionScreen extends StatelessWidget {
                 Text(
                   quote.author,
                   textAlign: TextAlign.right,
-                  style: Theme.of(context).textTheme.subtitle1,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
                 SizedBox(height: 36.0),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 21.0),
-                  child: FlatButton(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(68.0)),
-                    color: Theme.of(context).accentColor,
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(68.0)),
+                      backgroundColor: Theme.of(context).colorScheme.secondary,
+                    ),
                     onPressed: () {
                       Navigator.of(context).pushReplacement(PageRoutes.fade(
                         () => MainScreen(

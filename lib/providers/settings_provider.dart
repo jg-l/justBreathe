@@ -1,8 +1,13 @@
-import 'package:flutter_riverpod/all.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_breathe/model/settings.dart';
 
-class AppStateNotifier extends StateNotifier<AppState> {
-  AppStateNotifier([AppState appState]) : super(appState ?? AppState());
+class AppStateNotifier extends Notifier<AppState> {
+  AppStateNotifier([this._initialState]);
+
+  final AppState? _initialState;
+
+  @override
+  AppState build() => _initialState ?? AppState();
 
   void toggleZenMode() {
     state = state.copyWith(isZenMode: !state.isZenMode);
@@ -21,6 +26,6 @@ class AppStateNotifier extends StateNotifier<AppState> {
   }
 }
 
-final appStateProvider = StateNotifierProvider<AppStateNotifier>((ref) {
-  return AppStateNotifier();
-});
+final appStateProvider = NotifierProvider<AppStateNotifier, AppState>(
+  AppStateNotifier.new,
+);
