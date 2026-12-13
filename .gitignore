@@ -38,3 +38,8 @@ lib/generated_plugin_registrant.dart
 
 # remove key
 **/key.properties
+# Claude Code skills (local only)
+.claude/skills/
+
+# Spec workflow worktrees
+.worktrees/
