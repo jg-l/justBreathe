@@ -9,12 +9,15 @@ class AppState {
   bool playSounds;
   Duration duration;
   bool isDarkMode;
+  // How long each of the four phases of box breathing lasts
+  Duration sideLength;
 
   AppState({
     this.isZenMode = false,
     this.playSounds = false,
     this.isDarkMode = false,
     this.duration = const Duration(minutes: 5),
+    this.sideLength = const Duration(seconds: 4),
   });
 }
 

@@ -7,9 +7,9 @@ import 'package:just_breathe/constants/preset_timers.dart';
 import 'package:just_breathe/constants/theme.dart';
 import 'package:just_breathe/constants/ui.dart';
 import 'package:just_breathe/generated/l10n.dart';
+import 'package:just_breathe/model/breathe_mode.dart';
 import 'package:just_breathe/pages_routes.dart';
 import 'package:just_breathe/providers/settings_provider.dart';
-import 'package:just_breathe/screens/about_screen.dart';
 import 'package:just_breathe/screens/meditation_screen.dart';
 import 'package:just_breathe/widgets/dark_mode_switcher.dart';
 import 'package:just_breathe/widgets/settings_card.dart';
@@ -114,6 +114,7 @@ class _MainScreenState extends State<MainScreen> with TickerProviderStateMixin {
                       ),
                       BreatheModeCard2(
                         title: 'Box',
+                        mode: BreatheMode.box,
                         subtitle:
                             'Instill calm and dispel anxiety by controlling the four corners of breathing.',
                         image:
@@ -147,10 +148,14 @@ class BreatheModeCard2 extends StatefulWidget {
     required this.title,
     required this.subtitle,
     required this.image,
+    this.mode = BreatheMode.free,
   }) : super(key: key);
   final String title;
   final String subtitle;
   final String image;
+
+  /// The kind of session BEGIN starts
+  final BreatheMode mode;
 
   @override
   _BreatheModeCard2State createState() => _BreatheModeCard2State();
@@ -289,6 +294,49 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                                 },
                               ),
                             ),
+                            if (widget.mode == BreatheMode.box)
+                              SettingsCard(
+                                title: Text(
+                                  S.of(context).sideLengthSettingLabel,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                ),
+                                leading: Icon(Ionicons.ios_square_outline),
+                                trailing: Consumer(
+                                  builder: (BuildContext context,
+                                      WidgetRef ref, Widget? child) {
+                                    final _appState =
+                                        ref.watch(appStateProvider);
+                                    return DropdownButton<Duration>(
+                                      underline: Container(),
+                                      items: kBoxSideLengths.map((side) {
+                                        return DropdownMenuItem<Duration>(
+                                          value: side,
+                                          child: Text(
+                                            S
+                                                .of(context)
+                                                .sideLengthOption(
+                                                    side.inSeconds),
+                                            textAlign: TextAlign.right,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium!
+                                                .copyWith(
+                                                  fontWeight: FontWeight.w300,
+                                                ),
+                                          ),
+                                        );
+                                      }).toList(),
+                                      value: _appState.sideLength,
+                                      onChanged: (value) {
+                                        ref
+                                            .read(appStateProvider.notifier)
+                                            .setSideLength(value!);
+                                      },
+                                    );
+                                  },
+                                ),
+                              ),
                             SettingsCard(
                               title: Text(
                                 S.of(context).playSoundSettingLabel,
@@ -349,7 +397,7 @@ class _BreatheModeCard2State extends State<BreatheModeCard2>
                               ),
                               onPressed: () {
                                 Navigator.of(context).push(PageRoutes.fade(
-                                    () => MeditationScreen(),
+                                    () => MeditationScreen(mode: widget.mode),
                                     milliseconds: 300));
                               },
                               child: Text(

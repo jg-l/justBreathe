@@ -22,6 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m0(minute) => "${minute} minutes";
 
+  static String m1(seconds) => "${seconds} seconds";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "aboutBlurb": MessageLookupByLibrary.simpleMessage(
@@ -35,6 +37,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "attributonButton": MessageLookupByLibrary.simpleMessage("Attributions"),
     "beginButton": MessageLookupByLibrary.simpleMessage("Begin"),
+    "breatheInLabel": MessageLookupByLibrary.simpleMessage("Breathe in"),
+    "breatheOutLabel": MessageLookupByLibrary.simpleMessage("Breathe out"),
     "browningQuote": MessageLookupByLibrary.simpleMessage(
       "He lives most life whoever breathes most air.",
     ),
@@ -47,6 +51,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "hanhQuote": MessageLookupByLibrary.simpleMessage(
       "Breathe in deeply to bring your mind home to your body.",
     ),
+    "holdLabel": MessageLookupByLibrary.simpleMessage("Hold"),
     "homeButton": MessageLookupByLibrary.simpleMessage("Home"),
     "maguireQuote": MessageLookupByLibrary.simpleMessage(
       "Remember to breathe. It is after all, the secret of life.",
@@ -75,6 +80,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "presetDuration": m0,
     "proverbQuote": MessageLookupByLibrary.simpleMessage(
       "The nose is for breathing, the mouth is for eating.",
+    ),
+    "sideLengthOption": m1,
+    "sideLengthSettingLabel": MessageLookupByLibrary.simpleMessage(
+      "Side Length",
     ),
     "tagline": MessageLookupByLibrary.simpleMessage("Take time to breathe"),
     "websiteButton": MessageLookupByLibrary.simpleMessage("Website"),

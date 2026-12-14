@@ -53,7 +53,6 @@ class _BreathePainter extends CustomPainter {
   _BreathePainter(
     this.animation, {
     required this.isDarkMode,
-    this.count = 6,
     required this.color,
   })  : circlePaint = Paint()
           ..color = isDarkMode
@@ -63,7 +62,7 @@ class _BreathePainter extends CustomPainter {
         super(repaint: animation);
 
   final Animation<double> animation;
-  final int count;
+  final int count = 6;
   final Paint circlePaint;
   final Color color;
   final bool isDarkMode;

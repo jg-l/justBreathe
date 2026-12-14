@@ -279,6 +279,51 @@ class S {
     );
   }
 
+  /// `Side Length`
+  String get sideLengthSettingLabel {
+    return Intl.message(
+      'Side Length',
+      name: 'sideLengthSettingLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{seconds} seconds`
+  String sideLengthOption(Object seconds) {
+    return Intl.message(
+      '$seconds seconds',
+      name: 'sideLengthOption',
+      desc: '',
+      args: [seconds],
+    );
+  }
+
+  /// `Breathe in`
+  String get breatheInLabel {
+    return Intl.message(
+      'Breathe in',
+      name: 'breatheInLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hold`
+  String get holdLabel {
+    return Intl.message('Hold', name: 'holdLabel', desc: '', args: []);
+  }
+
+  /// `Breathe out`
+  String get breatheOutLabel {
+    return Intl.message(
+      'Breathe out',
+      name: 'breatheOutLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `{minute} minutes`
   String presetDuration(Object minute) {
     return Intl.message(

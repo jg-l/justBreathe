@@ -9,3 +9,12 @@ const List<Duration> kPresetTimers = <Duration>[
   Duration(minutes: 60),
   Duration(minutes: 120),
 ];
+
+/// The side lengths offered for box breathing in [MainScreen]: how long each
+/// of its four phases lasts
+const List<Duration> kBoxSideLengths = <Duration>[
+  Duration(seconds: 3),
+  Duration(seconds: 4),
+  Duration(seconds: 5),
+  Duration(seconds: 6),
+];

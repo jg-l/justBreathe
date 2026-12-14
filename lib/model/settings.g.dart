@@ -15,6 +15,8 @@ abstract class _$AppStateCWProxy {
 
   AppState duration(Duration duration);
 
+  AppState sideLength(Duration sideLength);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AppState(...).copyWith.fieldName(value)`.
@@ -28,6 +30,7 @@ abstract class _$AppStateCWProxy {
     bool playSounds,
     bool isDarkMode,
     Duration duration,
+    Duration sideLength,
   });
 }
 
@@ -50,6 +53,9 @@ class _$AppStateCWProxyImpl implements _$AppStateCWProxy {
   @override
   AppState duration(Duration duration) => call(duration: duration);
 
+  @override
+  AppState sideLength(Duration sideLength) => call(sideLength: sideLength);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AppState(...).copyWith.fieldName(value)`.
@@ -64,6 +70,7 @@ class _$AppStateCWProxyImpl implements _$AppStateCWProxy {
     Object? playSounds = const $CopyWithPlaceholder(),
     Object? isDarkMode = const $CopyWithPlaceholder(),
     Object? duration = const $CopyWithPlaceholder(),
+    Object? sideLength = const $CopyWithPlaceholder(),
   }) {
     return AppState(
       isZenMode: isZenMode == const $CopyWithPlaceholder() || isZenMode == null
@@ -84,6 +91,11 @@ class _$AppStateCWProxyImpl implements _$AppStateCWProxy {
           ? _value.duration
           // ignore: cast_nullable_to_non_nullable
           : duration as Duration,
+      sideLength:
+          sideLength == const $CopyWithPlaceholder() || sideLength == null
+          ? _value.sideLength
+          // ignore: cast_nullable_to_non_nullable
+          : sideLength as Duration,
     );
   }
 }

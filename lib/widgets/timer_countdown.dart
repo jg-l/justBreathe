@@ -11,21 +11,28 @@ import 'package:just_breathe/pages_routes.dart';
 import 'package:just_breathe/screens/completion_screen.dart';
 import 'package:just_breathe/screens/main_screen.dart';
 import 'package:just_breathe/utils/utils.dart';
+import 'package:just_breathe/widgets/box_breathe.dart';
 import 'package:just_breathe/widgets/nash_breathe.dart';
 import 'package:just_breathe/widgets/countdown_circle.dart';
 import 'package:styled_widget/styled_widget.dart';
 
 /// This is the class that is responsible for keeping a timer.
 /// It can either display a simple breathe animation, if [zenMode] is enabled
-/// or traditional countdown timer
+/// or traditional countdown timer, or the box breathing guide if
+/// [boxSideLength] is given (with the countdown below it unless [zenMode])
 /// It can play a gong sounds to mark the beginning and end of the countdown
 class TimerCountdown extends ConsumerStatefulWidget {
   /// How many seconds to countdown from
   final Duration duration;
   final bool zenMode;
   final bool playSounds;
+  /// How long each phase of box breathing lasts, or null for a free session
+  final Duration? boxSideLength;
   TimerCountdown(this.duration,
-      {this.zenMode = false, this.playSounds = false, Key? key})
+      {this.zenMode = false,
+      this.playSounds = false,
+      this.boxSideLength,
+      Key? key})
       : super(key: key);
 
   @override
@@ -125,7 +132,22 @@ class _TimerCountdown extends ConsumerState<TimerCountdown> {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        widget.zenMode
+        widget.boxSideLength != null
+            ? Expanded(
+                child: Column(
+                  children: <Widget>[
+                    Expanded(
+                      child: BoxBreathe(sideLength: widget.boxSideLength!),
+                    ),
+                    if (!widget.zenMode)
+                      Text(
+                        _display,
+                        style: Theme.of(context).textTheme.bodyLarge,
+                      ),
+                  ],
+                ),
+              )
+            : widget.zenMode
             ? Expanded(child: CupertinoBreathe())
             : Expanded(
                 child: Stack(

@@ -24,6 +24,10 @@ class AppStateNotifier extends Notifier<AppState> {
   void setDuration(Duration duration) {
     state = state.copyWith(duration: duration);
   }
+
+  void setSideLength(Duration sideLength) {
+    state = state.copyWith(sideLength: sideLength);
+  }
 }
 
 final appStateProvider = NotifierProvider<AppStateNotifier, AppState>(

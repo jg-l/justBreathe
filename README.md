@@ -24,6 +24,7 @@ It's just you, the mind, and the breath.
 - No tracking
 - Automatic Dark Mode
 - _Zen Mode_ - display a beautiful breathing animation inspired by Apple
+- _Box breathing_ - follow a guided breathe in, hold, breathe out, hold pattern
 - French language supported! (And more to come!)
 
 

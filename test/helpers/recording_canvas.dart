@@ -11,11 +11,19 @@ typedef PaintedCircle = ({
 
 typedef PaintedArc = ({Rect rect, double startAngle, double sweepAngle});
 
+typedef PaintedRect = ({
+  Rect rect,
+  Color color,
+  PaintingStyle style,
+  double strokeWidth,
+});
+
 /// A canvas that remembers the shapes drawn on it instead of rendering them,
 /// so that a painter's geometry can be asserted on directly.
 class RecordingCanvas implements Canvas {
   final List<PaintedCircle> circles = <PaintedCircle>[];
   final List<PaintedArc> arcs = <PaintedArc>[];
+  final List<PaintedRect> rects = <PaintedRect>[];
   final List<double> rotations = <double>[];
 
   @override
@@ -33,6 +41,16 @@ class RecordingCanvas implements Canvas {
   void drawArc(Rect rect, double startAngle, double sweepAngle, bool useCenter,
       Paint paint) {
     arcs.add((rect: rect, startAngle: startAngle, sweepAngle: sweepAngle));
+  }
+
+  @override
+  void drawRect(Rect rect, Paint paint) {
+    rects.add((
+      rect: rect,
+      color: paint.color,
+      style: paint.style,
+      strokeWidth: paint.strokeWidth,
+    ));
   }
 
   @override

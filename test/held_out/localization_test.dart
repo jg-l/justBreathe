@@ -92,7 +92,7 @@ void main() {
     test('the test knows every message of the .arb files', () {
       for (final name in locales.keys) {
         final keys = arb(name).keys.where((key) => !key.startsWith('@')).toSet();
-        expect(keys, {...getters.keys, 'presetDuration'}, reason: name);
+        expect(keys, {...getters.keys, 'presetDuration', 'sideLengthSettingLabel', 'sideLengthOption', 'breatheInLabel', 'holdLabel', 'breatheOutLabel'}, reason: name);
       }
     });
 

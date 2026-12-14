@@ -203,7 +203,7 @@ void main() {
 
       await tester.tap(find.text('Box'));
       await tester.pumpAndSettle();
-      expect(find.byType(SettingsCard), findsNWidgets(3));
+      expect(find.byType(SettingsCard), findsNWidgets(4));
       expect(
         find.descendant(
           of: find.ancestor(
@@ -217,7 +217,7 @@ void main() {
 
       await tester.tap(find.text('Wim Hof'));
       await tester.pumpAndSettle();
-      expect(find.byType(SettingsCard), findsNWidgets(6));
+      expect(find.byType(SettingsCard), findsNWidgets(7));
       expect(find.text('BEGIN'), findsNWidgets(2));
 
       // Zen mode switched on in one card shows in the other
